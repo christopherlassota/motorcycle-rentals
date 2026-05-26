@@ -1,0 +1,76 @@
+@use "./variables" as *;
+
+// =============================
+// Mixins for screen breakpoints
+// =============================
+
+@mixin tablet {
+  @media screen and (min-width: $tablet-breakpoint) {
+    @content;
+  }
+}
+
+@mixin desktop {
+  @media screen and (min-width: $desktop-breakpoint) {
+    @content;
+  }
+}
+
+// Common flex box settings
+@mixin flex-center($direction: row, $justify: center, $align: center) {
+  display: flex;
+  flex-direction: $direction;
+  justify-content: $justify;
+  align-items: $align;
+}
+
+@mixin page-padding {
+  padding: 1rem;
+
+  @include tablet {
+    padding: 2rem 4rem;
+  }
+
+  @include desktop {
+    padding: 2rem 8rem;
+  }
+}
+
+@mixin button {
+  position: relative;
+  background-color: $active;
+  color: $secondary-text;
+  border: 1px solid $active;
+  padding: 0.5rem 1.5rem;
+  cursor: pointer;
+  outline: none;
+  z-index: 1;
+  transition: color 300ms ease-in-out;
+
+  &:hover,
+  &:focus,
+  &:active {
+    color: $active;
+  }
+
+  &::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background-color: $secondary-text;
+    transform: scaleX(0);
+    transform-origin: left;
+    transition: transform 300ms ease-in-out;
+    z-index: -1;
+  }
+
+  &:hover::before,
+  &:focus::before {
+    transform: scaleX(1);
+  }
+}
+
+@mixin focus-ring {
+  outline: 2px solid $focus;
+  outline-offset: 2px;
+}
