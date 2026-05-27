@@ -1,0 +1,404 @@
+@use "../../styles/variables" as *;
+@use "../../styles/mixins" as *;
+
+.home {
+  background-color: $primary-background;
+
+  &__hero {
+    position: relative;
+    min-height: 38rem;
+    display: grid;
+    align-items: center;
+    overflow: hidden;
+    background-color: $coast-dark;
+    color: $secondary-text;
+  }
+
+  &__hero-media {
+    position: absolute;
+    inset: 0;
+    background:
+      linear-gradient(90deg, rgb(6 63 84 / 90%) 0%, rgb(6 63 84 / 74%) 31%, rgb(6 63 84 / 14%) 72%),
+      url("/assets/images/coastal-scooter-hero.png") center / cover;
+  }
+
+  &__hero-content {
+    @include page-padding;
+    position: relative;
+    z-index: 1;
+    display: grid;
+    gap: 1rem;
+    max-width: 49rem;
+  }
+
+  &__eyebrow {
+    color: $active;
+    font-size: 0.8rem;
+    font-weight: 900;
+    letter-spacing: 0;
+    line-height: 1rem;
+    text-transform: uppercase;
+  }
+
+  &__hero-text {
+    max-width: 41rem;
+    color: rgb(255 255 255 / 86%);
+    font-size: 1.05rem;
+    line-height: 1.7rem;
+  }
+
+  &__hero-actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.75rem;
+    margin-top: 0.5rem;
+  }
+
+  &__button,
+  &__bike-action {
+    min-height: 3rem;
+    width: fit-content;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    border-radius: 8px;
+    padding: 0.8rem 1rem;
+    background-color: $active;
+    color: $secondary-text;
+    font-weight: 900;
+    line-height: 1.1rem;
+    text-align: center;
+    transition:
+      background-color 180ms ease,
+      transform 180ms ease;
+
+    &:hover {
+      background-color: $active-dark;
+      transform: translateY(-1px);
+    }
+
+    &--ghost {
+      border: 1px solid rgb(255 255 255 / 45%);
+      background-color: rgb(255 255 255 / 8%);
+
+      &:hover {
+        background-color: rgb(255 255 255 / 16%);
+      }
+    }
+
+    &--dark {
+      background-color: $coast-dark;
+
+      &:hover {
+        background-color: #032f3f;
+      }
+    }
+  }
+
+  &__section {
+    @include page-padding;
+    display: grid;
+    gap: 1.5rem;
+    padding-top: 3rem;
+    padding-bottom: 3rem;
+
+    @include tablet {
+      gap: 2rem;
+      padding-top: 4.5rem;
+      padding-bottom: 4.5rem;
+    }
+  }
+
+  &__section-heading,
+  &__booking-intro,
+  &__trust-heading,
+  &__adventure-copy {
+    display: grid;
+    gap: 0.75rem;
+    max-width: 47rem;
+
+    h2 {
+      color: $coast-dark;
+    }
+
+    p:not(.home__eyebrow) {
+      color: $muted-text;
+    }
+  }
+
+  &__fleet {
+    background-color: $surface;
+  }
+
+  &__bike-grid {
+    display: grid;
+    gap: 1rem;
+
+    @include tablet {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+  }
+
+  &__bike-card {
+    display: grid;
+    overflow: hidden;
+    border: 1px solid $border-color;
+    border-radius: 8px;
+    background-color: $surface;
+    box-shadow: $shadow-soft;
+  }
+
+  &__bike-image {
+    aspect-ratio: 16 / 9;
+    overflow: hidden;
+    background-color: $surface-muted;
+
+    img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+    }
+  }
+
+  &__bike-body {
+    display: grid;
+    gap: 1rem;
+    padding: 1rem;
+  }
+
+  &__bike-topline {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.5rem;
+    align-items: center;
+    justify-content: space-between;
+    color: $muted-text;
+    font-size: 0.9rem;
+    font-weight: 800;
+    text-transform: uppercase;
+  }
+
+  &__availability {
+    border-radius: 999px;
+    padding: 0.25rem 0.6rem;
+    background-color: rgb(31 122 77 / 12%);
+    color: $success;
+    font-size: 0.78rem;
+  }
+
+  &__price {
+    color: $coast-dark;
+    font-size: 2rem;
+    font-weight: 900;
+    line-height: 1.1;
+
+    span {
+      color: $muted-text;
+      font-size: 0.95rem;
+      font-weight: 700;
+    }
+  }
+
+  &__specs {
+    display: grid;
+    gap: 0.65rem;
+    border-top: 1px solid $border-color;
+    padding-top: 1rem;
+
+    div {
+      display: grid;
+      gap: 0.2rem;
+    }
+
+    dt {
+      color: $muted-text;
+      font-size: 0.78rem;
+      font-weight: 900;
+      line-height: 1rem;
+      text-transform: uppercase;
+    }
+
+    dd {
+      color: $primary-text;
+      font-weight: 800;
+    }
+  }
+
+  &__bike-action {
+    background-color: $coast;
+
+    &:hover {
+      background-color: $coast-dark;
+    }
+  }
+
+  &__process-grid,
+  &__trust-grid {
+    display: grid;
+    gap: 1rem;
+
+    @include tablet {
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+    }
+  }
+
+  &__process-card,
+  &__trust-card {
+    display: grid;
+    gap: 0.75rem;
+    border: 1px solid $border-color;
+    border-radius: 8px;
+    padding: 1.25rem;
+    background-color: $surface;
+  }
+
+  &__process-card {
+    min-height: 11rem;
+
+    p {
+      color: $active;
+      font-size: 0.78rem;
+      font-weight: 900;
+      line-height: 1rem;
+      text-transform: uppercase;
+    }
+
+    span {
+      color: $muted-text;
+      line-height: 1.55rem;
+    }
+  }
+
+  &__trust {
+    @include page-padding;
+    display: grid;
+    gap: 1.5rem;
+    padding-top: 3rem;
+    padding-bottom: 3rem;
+    background-color: $dark-panel;
+    color: $secondary-text;
+
+    @include tablet {
+      gap: 2rem;
+      padding-top: 4.5rem;
+      padding-bottom: 4.5rem;
+    }
+  }
+
+  &__trust-heading {
+    h2 {
+      color: $secondary-text;
+    }
+
+    p:not(.home__eyebrow) {
+      color: rgb(255 255 255 / 72%);
+    }
+  }
+
+  &__trust-card {
+    border-color: rgb(255 255 255 / 12%);
+    background-color: rgb(255 255 255 / 7%);
+
+    p {
+      color: rgb(255 255 255 / 72%);
+    }
+  }
+
+  &__adventure {
+    align-items: center;
+    border-top: 1px solid $border-color;
+    border-bottom: 1px solid $border-color;
+    background:
+      linear-gradient(135deg, rgb(215 241 239 / 88%), rgb(249 228 188 / 82%)),
+      $surface;
+
+    @include tablet {
+      grid-template-columns: 1fr auto;
+    }
+  }
+
+  &__faq-list {
+    display: grid;
+    gap: 0.75rem;
+  }
+
+  &__faq-item {
+    border: 1px solid $border-color;
+    border-radius: 8px;
+    background-color: $surface;
+
+    summary {
+      cursor: pointer;
+      padding: 1rem;
+      color: $primary-text;
+      font-weight: 900;
+    }
+
+    p {
+      border-top: 1px solid $border-color;
+      padding: 0 1rem 1rem;
+      color: $muted-text;
+    }
+  }
+
+  &__booking {
+    background-color: $surface;
+
+    @include desktop {
+      grid-template-columns: minmax(18rem, 0.75fr) minmax(0, 1.25fr);
+      align-items: start;
+    }
+  }
+
+  &__form {
+    display: grid;
+    gap: 1rem;
+    border: 1px solid $border-color;
+    border-radius: 8px;
+    padding: 1rem;
+    background-color: $surface;
+    box-shadow: $shadow-soft;
+
+    @include tablet {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      padding: 1.25rem;
+    }
+
+    label {
+      display: grid;
+      gap: 0.45rem;
+      color: $primary-text;
+      font-weight: 900;
+    }
+
+    input,
+    select,
+    textarea {
+      width: 100%;
+      border: 1px solid $border-color;
+      border-radius: 8px;
+      padding: 0.8rem;
+      background-color: $secondary-text;
+      color: $primary-text;
+    }
+
+    textarea {
+      resize: vertical;
+    }
+  }
+
+  &__form-message,
+  &__form-note {
+    @include tablet {
+      grid-column: 1 / -1;
+    }
+  }
+
+  &__form-note {
+    border-radius: 8px;
+    padding: 0.85rem;
+    background-color: $coast-soft;
+    color: $coast-dark;
+    font-weight: 800;
+  }
+}

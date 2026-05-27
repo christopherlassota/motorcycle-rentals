@@ -1,0 +1,57 @@
+@use "../../styles/variables" as *;
+@use "../../styles/mixins" as *;
+
+.header {
+  @include page-padding;
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+  background-color: $surface;
+  border-bottom: 1px solid $border-color;
+
+  @include tablet {
+    flex-direction: row;
+    align-items: center;
+    justify-content: space-between;
+  }
+
+  &__brand {
+    width: fit-content;
+    color: $coast-dark;
+    font-size: 1.2rem;
+    font-weight: 900;
+  }
+
+  &__nav {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.55rem;
+  }
+
+  &__link {
+    min-height: 2.75rem;
+    display: inline-flex;
+    align-items: center;
+    border: 1px solid $border-color;
+    border-radius: 8px;
+    padding: 0.65rem 0.9rem;
+    color: $muted-text;
+    font-weight: 800;
+    line-height: 1.1rem;
+    transition:
+      background-color 180ms ease,
+      border-color 180ms ease,
+      color 180ms ease;
+
+    &:hover,
+    &.active {
+      background-color: $coast-soft;
+      border-color: $coast;
+      color: $coast-dark;
+    }
+
+    &--secondary {
+      color: $coast-dark;
+    }
+  }
+}

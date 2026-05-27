@@ -8,6 +8,10 @@
   text-decoration: none;
 }
 
+html {
+  scroll-behavior: smooth;
+}
+
 body {
   min-width: 320px;
   min-height: 100vh;
@@ -24,35 +28,47 @@ body {
   min-height: 100vh;
 }
 
+h1,
+h2,
+h3 {
+  font-weight: 800;
+  line-height: 1.08;
+}
+
 h1 {
-  font-size: 2rem;
-  font-weight: 600;
-  line-height: 2.25rem;
+  font-size: 2.35rem;
 
   @include tablet {
-    font-size: 2.5rem;
-    line-height: 2.75rem;
+    font-size: 4rem;
   }
 }
 
 h2 {
-  font-size: 1.5rem;
-  font-weight: 600;
-  line-height: 2rem;
+  font-size: 1.8rem;
 
   @include tablet {
-    font-size: 2rem;
-    line-height: 2.5rem;
+    font-size: 2.5rem;
   }
+}
+
+h3 {
+  font-size: 1.18rem;
 }
 
 p {
   font-size: 1rem;
-  line-height: 1.5rem;
+  line-height: 1.58rem;
 }
 
 ul {
   list-style-type: none;
+}
+
+button,
+input,
+select,
+textarea {
+  font: inherit;
 }
 
 button {
@@ -65,20 +81,26 @@ a {
   cursor: pointer;
 }
 
+img {
+  display: block;
+  max-width: 100%;
+}
+
 a:focus-visible,
 button:focus-visible,
 input:focus-visible,
 textarea:focus-visible,
-select:focus-visible {
+select:focus-visible,
+summary:focus-visible {
   @include focus-ring;
 }
 
 .app {
-  @include flex-center(column);
   min-height: 100vh;
-  padding: 2rem;
+  display: flex;
+  flex-direction: column;
 
-  &__placeholder {
-    color: $muted-text;
+  > main {
+    flex: 1;
   }
 }

@@ -1,0 +1,40 @@
+@use "../../styles/variables" as *;
+@use "../../styles/mixins" as *;
+
+.footer {
+  @include page-padding;
+  display: grid;
+  gap: 1.25rem;
+  background-color: $coast-dark;
+  color: $secondary-text;
+
+  @include tablet {
+    grid-template-columns: 1fr auto;
+    align-items: center;
+  }
+
+  &__brand {
+    display: grid;
+    gap: 0.35rem;
+
+    p {
+      font-weight: 900;
+    }
+
+    span {
+      color: rgb(255 255 255 / 72%);
+      font-size: 0.95rem;
+    }
+  }
+
+  &__links {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.85rem;
+
+    a {
+      border-bottom: 1px solid rgb(255 255 255 / 45%);
+      font-weight: 800;
+    }
+  }
+}
